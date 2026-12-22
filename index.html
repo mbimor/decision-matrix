@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ada surat untuk Bunda 💌</title>
+<meta property="og:title" content="Ada surat untuk Bunda 💌">
+<meta property="og:description" content="Ketuk amplopnya 3 kali ya, Bunda.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--merah:#b3122f;--marun:#4d0616;--mawar:#ef5368;--krem:#fff4ec;--emas:#f2c57c;--kertas:#fffaf6;--tinta:#4a1520}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--merah:#8f0d25;--marun:#24030b;--kertas:#2f1219;--tinta:#ffe6e1}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+  padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));
+  font-family:Lora,Georgia,serif;color:var(--krem);text-align:center;
+  background:radial-gradient(circle at 50% 35%,var(--merah),var(--marun) 85%) fixed,var(--marun)}
+main{width:100%;max-width:420px}
+h1{font:700 2.6rem/1.2 "Dancing Script",cursive;margin-bottom:8px}
+
+#amplop{display:block;position:relative;width:min(300px,82vw);aspect-ratio:3/2;margin:90px auto 30px;border:0;border-radius:12px;
+  background:#8a0c22;cursor:pointer;box-shadow:0 22px 40px rgba(30,0,8,.55);animation:napas 2.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#amplop:focus-visible,#peluk:focus-visible{outline:3px solid var(--emas);outline-offset:5px}
+#amplop span{position:absolute;display:block}
+.surat{inset:10px 16px;border-radius:6px;background:var(--kertas);color:var(--merah);padding-top:18px;z-index:1;
+  font:700 1.5rem "Dancing Script",cursive;transition:transform .9s .5s}
+.badan{inset:0;border-radius:12px;background:var(--mawar);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{top:0;left:0;right:0;height:62%;background:#d42a45;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.segel{left:calc(50% - 30px);top:calc(62% - 30px);width:60px;height:60px;border-radius:50%;background:var(--emas);color:#a20f29;font-size:30px;line-height:60px;z-index:4;transition:opacity .3s}
+#amplop.goyang{animation:goyang .6s}
+#amplop.buka{animation:none}
+.buka .flap{transform:rotateX(180deg);z-index:0!important}
+.buka .surat{transform:translateY(-55%)}
+.buka .segel{opacity:0}
+
+#hati{font-size:2rem;letter-spacing:12px;margin-bottom:8px}
+#hati span{display:inline-block;color:rgba(255,244,236,.25);transition:.3s}
+#hati span.on{color:var(--emas);transform:scale(1.3)}
+#petunjuk{min-height:3.2em;line-height:1.6}
+
+article{background:var(--kertas);color:var(--tinta);border-radius:14px;padding:30px 24px;text-align:left;line-height:1.8;
+  border-top:8px solid var(--mawar);box-shadow:0 22px 40px rgba(30,0,8,.55)}
+article h2{font:700 2rem/1.3 "Dancing Script",cursive;color:var(--mawar);margin-bottom:14px}
+article p{margin-bottom:14px;opacity:0;animation:muncul 1s forwards}
+article p:nth-of-type(2){animation-delay:1.2s}
+article p:nth-of-type(3){animation-delay:2.4s}
+article p:nth-of-type(4){animation-delay:3.6s}
+article p:nth-of-type(5){animation-delay:4.8s;text-align:right;margin:0;font:700 1.6rem/1.4 "Dancing Script",cursive}
+#peluk{margin-top:24px;border:0;border-radius:99px;padding:16px 30px;background:var(--emas);color:#5a0718;font:600 1.05rem Lora,serif;cursor:pointer}
+
+.jatuh{position:fixed;top:-40px;pointer-events:none;font-style:normal;z-index:5;animation:jatuh linear forwards}
+@keyframes napas{50%{transform:scale(1.045)}}
+@keyframes goyang{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes jatuh{to{transform:translateY(115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.jatuh{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="depan">
+    <h1>Selamat Hari Ibu,<br>Nda</h1>
+    <p>Ada surat kecil untuk Bunda Arin.</p>
+    <button id="amplop" aria-label="Buka surat">
+      <span class="surat">Untuk Bunda ♥</span>
+      <span class="badan"></span>
+      <span class="flap"></span>
+      <span class="segel">♥</span>
+    </button>
+    <div id="hati" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
+    <p id="petunjuk" aria-live="polite">Ketuk amplopnya 3 kali ya, Nda</p>
+  </section>
+
+  <section id="isi" hidden>
+    <!-- UBAH ISI SURAT DI SINI -->
+    <article>
+      <h2>Bunda Arin,</h2>
+      <p>Selamat Hari Ibu. Terima kasih udah dukung bimo sampai sejauh ini.</p>
+      <p>Terima kasih untuk doa yang nggak pernah putus, untuk nasihat, usaha, dan kesabaran Bunda selama ini.</p>
+      <p>Maaf kalau Bimo sering sibuk atau cuek, hanya ingin bisa mandiri.</p>
+      <p>Semoga Bunda selalu sehat, bahagia, dan panjang umur.</p>
+      <p>Surat dari si Sulung,<br>Bimo</p>
+    </article>
+    <button id="peluk">Peluk Bimo 🤗</button>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const amplop = $('amplop'), petunjuk = $('petunjuk'), hati = $('hati');
+const pesan = ['Eh, belum kebuka. Sekali lagi, Bunda 😊', 'Dikit lagi! Satu ketukan lagi ❤️', 'Yeay, terbuka! 💌'];
+let ketukan = 0;
+
+function hujan(jumlah){
+  for(let i = 0; i < jumlah; i++){
+    const e = document.createElement('i');
+    e.className = 'jatuh';
+    e.textContent = ['❤️','🌹','🌸','💗'][i % 4];
+    e.style.left = Math.random() * 95 + 'vw';
+    e.style.fontSize = 14 + Math.random() * 18 + 'px';
+    e.style.animationDuration = 3 + Math.random() * 3 + 's';
+    e.style.animationDelay = Math.random() * 1.5 + 's';
+    e.onanimationend = () => e.remove();
+    document.body.appendChild(e);
+  }
+}
+
+amplop.onclick = () => {
+  if(ketukan >= 3) return;
+  hati.children[ketukan].classList.add('on');
+  petunjuk.textContent = pesan[ketukan];
+  ketukan++;
+  if(navigator.vibrate) navigator.vibrate(50 * ketukan);
+  amplop.classList.remove('goyang');
+  void amplop.offsetWidth;
+  if(ketukan < 3){
+    amplop.classList.add('goyang');
+    hujan(5 * ketukan);
+  } else {
+    amplop.classList.add('buka');
+    hujan(40);
+    setTimeout(() => {
+      $('depan').hidden = true;
+      $('isi').hidden = false;
+      window.scrollTo(0, 0);
+    }, 2000);
+  }
+};
+amplop.addEventListener('animationend', e => {
+  if(e.animationName === 'goyang') amplop.classList.remove('goyang');
+});
+$('peluk').onclick = e => {
+  hujan(40);
+  e.target.textContent = 'Bunda peluk balik 🤗❤️';
+};
+</script>
+</body>
+</html>
